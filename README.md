@@ -32,9 +32,9 @@ Go to your Worker's **Settings** page:
 
 | Variable Name | Required | Default | Description |
 | :--- | :---: | :--- | :--- |
-| `API_KEY` | Recommended | `sk-your-secret-key` | Custom Bearer token used to authenticate requests from New API or your client. |
-| `CF_ACCOUNT_ID` | Optional | - | Your 32-character Cloudflare Account ID (required for dynamic `/v1/models` fetching). |
-| `CF_API_TOKEN` | Optional | - | Cloudflare API Token with `Workers AI: Read` permission (required for dynamic `/v1/models` fetching). |
+| `API_KEY` | Required | `sk-your-secret-key` | Custom Bearer token used to authenticate requests from New API or your client. |
+| `CF_ACCOUNT_ID` | Required | - | Your 32-character Cloudflare Account ID (required for dynamic `/v1/models` fetching). |
+| `CF_API_TOKEN` | Required | - | Cloudflare API Token with `Workers AI: Read` permission (required for dynamic `/v1/models` fetching). |
 | `ONLY_FREE_MODELS` | Optional | `true` | Set to `true` to filter out paid-only models; set to `false` to return the full catalog. |
 
 *(Note: If `CF_ACCOUNT_ID` and `CF_API_TOKEN` are omitted, `/v1/models` will return a curated list of popular free models, while still allowing any `@cf/...` model ID to be called dynamically.)*
@@ -80,9 +80,9 @@ Go to your Worker's **Settings** page:
 
 | 變數名稱 | 是否必填 | 預設值 | 說明 |
 | :--- | :---: | :--- | :--- |
-| `API_KEY` | 建議設定 | `sk-your-secret-key` | 自訂驗證密碼，填入 New API 渠道的金鑰欄位。 |
-| `CF_ACCOUNT_ID` | 選填 | - | 你的 32 碼 Cloudflare Account ID（用於動態拉取 `/v1/models` 清單）。 |
-| `CF_API_TOKEN` | 選填 | - | 具備 `Workers AI: Read` 權限的 API Token（需與 `CF_ACCOUNT_ID` 搭配使用）。 |
+| `API_KEY` | 必填 | `sk-your-secret-key` | 自訂驗證密碼，填入 New API 渠道的金鑰欄位。 |
+| `CF_ACCOUNT_ID` | 必填 | - | 你的 32 碼 Cloudflare Account ID（用於動態拉取 `/v1/models` 清單）。 |
+| `CF_API_TOKEN` | 必填 | - | 具備 `Workers AI: Read` 權限的 API Token（需與 `CF_ACCOUNT_ID` 搭配使用）。 |
 | `ONLY_FREE_MODELS` | 選填 | `true` | 設為 `true` 自動過濾付費限定模型；設為 `false` 則回傳完整官方模型列表。 |
 
 *(註：若不填寫 `CF_ACCOUNT_ID` 與 `CF_API_TOKEN`，`/v1/models` 會回傳一組精選免費模型清單，但依然支援動態呼叫任何以 `@cf/` 開頭的模型。)*
@@ -97,6 +97,10 @@ Go to your Worker's **Settings** page:
 
 - **免費帳號模型目錄限制**：Cloudflare 的 `/ai/models/search` 介面會依據帳號訂閱層級回傳對應清單。由於本專案是在免費層（Free Tier）帳號環境下開發與驗證，作者無法實測付費帳號下 `ONLY_FREE_MODELS=false` 的完整行為，歡迎擁有付費帳號的開發者協助測試並提交 PR！
 - **部分測試版模型限制**：極少數新上架或處於 Beta 階段的模型，即便未在屬性中標記 `paid: true`，在免費帳號呼叫時仍可能回傳 HTTP `500` 錯誤，在 New API 渠道設定中取消勾選該模型即可。
+
+## 🙏 Acknowledgments
+
+Co-designed, debugged, and documented with the assistance of Google Gemini.
 
 ## 📄 License
 
