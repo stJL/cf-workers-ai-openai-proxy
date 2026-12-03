@@ -37,7 +37,6 @@ Go to your Worker's **Settings** page:
 | `CF_API_TOKEN` | Required | - | Cloudflare API Token with `Workers AI: Read` permission (required for dynamic `/v1/models` fetching). |
 | `ONLY_FREE_MODELS` | Optional | `true` | Set to `true` to filter out paid-only models; set to `false` to return the full catalog. |
 
-*(Note: If `CF_ACCOUNT_ID` and `CF_API_TOKEN` are omitted, `/v1/models` will return a curated list of popular free models, while still allowing any `@cf/...` model ID to be called dynamically.)*
 
 #### 3. Connect to New API / One API
 1. Add a new channel in New API and select **OpenAI** as the Channel Type (do not select Cloudflare).
@@ -85,7 +84,6 @@ Go to your Worker's **Settings** page:
 | `CF_API_TOKEN` | 必填 | - | 具備 `Workers AI: Read` 權限的 API Token（需與 `CF_ACCOUNT_ID` 搭配使用）。 |
 | `ONLY_FREE_MODELS` | 選填 | `true` | 設為 `true` 自動過濾付費限定模型；設為 `false` 則回傳完整官方模型列表。 |
 
-*(註：若不填寫 `CF_ACCOUNT_ID` 與 `CF_API_TOKEN`，`/v1/models` 會回傳一組精選免費模型清單，但依然支援動態呼叫任何以 `@cf/` 開頭的模型。)*
 
 #### 3. 接入 New API / One API
 1. 在 New API 新增渠道，**渠道類型**請選擇 **OpenAI**（切勿選 Cloudflare）。
